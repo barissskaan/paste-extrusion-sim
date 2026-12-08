@@ -1,0 +1,45 @@
+Paste extrusion — reproducible metrics
+dt=1 ms | printed length=1870.0 mm | toolpath length=1957.53 mm | duration=42.465 s
+Target width=12 mm | layer height=6 mm | nominal flow=4320 mm³/s
+Nominal slip loss=12.5% of drag flow | R=0.0008 | R_slip=0.0056 bar s/mm³ | C=714.286 mm³/bar | nominal tau=0.5 s
+RMSE all = every printed bin, including stationary endpoint ooze; core excludes first/last 5 mm per sequence.
+Start width = mean first 20 mm (% target); underfill = 100 minus this value.
+Ooze includes travel stringing; saturation counts are 1 ms command samples (amplitude / slew).
+
+Scenario 1 — nominal
+Strategy   RMSE all   RMSE core   Corner max   Start width   Ooze volume   Ooze length   Stringing    Saturation
+              [mm]        [mm]        [%]          [%]         [mm³]         [mm]         [mm³]       [amp/slew]
+   A       15.608       4.644      242.00         62.50       8532.39       118.505      2752.00        0/192   
+   B       10.827       3.641      189.24         30.81       5676.81        78.845      1832.00        0/0     
+   C        0.631       0.602       10.82         96.12          4.13         0.057         1.04      234/2221  
+   D        0.619       0.597       19.28         98.04          2.09         0.029         1.04      220/2296  
+
+Scenario 2 — +30% resistance at 40% of active print time
+Strategy   RMSE all   RMSE core   Corner max   Start width   Ooze volume   Ooze length   Stringing    Saturation
+              [mm]        [mm]        [%]          [%]         [mm³]         [mm]         [mm³]       [amp/slew]
+   C        1.853       0.973       37.09         87.92        691.01         9.597       203.17      234/2221  
+   D        0.726       0.704       24.99         96.82          3.18         0.044         0.98     1651/2695  
+
+Drift width error (signed mean %, RMSE mm, mean absolute error % of target):
+Analytical C constant-speed equilibrium bias: -3.614% (straight-path metric can also include residual transients).
+C: after step -5.588%, 2.374 mm, 9.258% | after 2 s settling -4.883%, 2.420 mm, 8.849%
+   Settled straight sections only (exclude 15 mm near turns and sequence ends; 738 mm): -6.600% mean width error
+D: after step -0.998%, 0.824 mm, 4.686% | after 2 s settling -0.644%, 0.765 mm, 4.369%
+   Settled straight sections only (exclude 15 mm near turns and sequence ends; 738 mm): +0.129% mean width error
+
+Scenario 3 — tau_model/tau_true, C all-path RMSE [mm]
+0.250  7.105
+0.375  5.832
+0.500  4.568
+0.625  3.336
+0.750  2.129
+0.875  1.002
+1.000  0.631
+1.125  0.847
+1.250  1.232
+1.375  1.641
+1.500  1.955
+1.625  2.183
+1.750  2.381
+1.875  2.506
+2.000  2.613
